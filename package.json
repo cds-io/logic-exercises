@@ -1,0 +1,17 @@
+{
+  "name": "boolean-refactoring-exercises",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TDD boolean refactoring exercises: make the logic readable, keep the tests green",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:equivalence": "vitest run --config vitest.equivalence.js",
+    "test:equivalence:watch": "vitest --config vitest.equivalence.js"
+  },
+  "devDependencies": {
+    "acorn": "^8.16.0",
+    "vitest": "^3.0.0"
+  }
+}
