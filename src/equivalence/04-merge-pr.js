@@ -2,32 +2,35 @@
  * Someone rewrote this using the distributive law:
  *   A || (B && C)  became  (A || B) && (A || C)
  *
- * Predicates:  A = isRepoAdmin,  C = ciPasses,  B = hasBlockingReviews
+ * Predicates:  A = isRepoAdmin,  B = ciPasses,  C = hasBlockingReviews
  *
- * Build the truth table for each function. For each one, list the rows
- * (by number) where the function returns true.
- *
- *   row 0: A=false  C=false  B=false
- *   row 1: A=false  C=false  B=true
- *   row 2: A=false  C=true   B=false
- *   row 3: A=false  C=true   B=true
- *   row 4: A=true   C=false  B=false
- *   row 5: A=true   C=false  B=true
- *   row 6: A=true   C=true   B=false
- *   row 7: A=true   C=true   B=true
+ * Original:    A || (B && !C)
+ * Refactored:  (A || B) && (A || !C)
  */
 
-export const predicates = ["A", "C", "B"];
+const T = true, F = false;
 
-export function original({ A, C, B }) {
+export const predicates = ["A", "B", "C"];
+
+export function original({ A, B, C }) {
   if (A) return true;
-  return C && !B;
+  return B && !C;
 }
 
-export function refactored({ A, C, B }) {
-  return (A || C) && (A || !B);
+export function refactored({ A, B, C }) {
+  return (A || B) && (A || !C);
 }
 
-// YOUR WORK: which rows return true?
-export const originalTrueRows = [];
-export const refactoredTrueRows = [];
+// YOUR WORK: fill in the last two columns (orig, ref) with T or F.
+//
+//                A  B  C  orig  ref
+export const myTable = [
+  /* row 0 */ [  F, F, F, null, null ],
+  /* row 1 */ [  F, F, T, null, null ],
+  /* row 2 */ [  F, T, F, null, null ],
+  /* row 3 */ [  F, T, T, null, null ],
+  /* row 4 */ [  T, F, F, null, null ],
+  /* row 5 */ [  T, F, T, null, null ],
+  /* row 6 */ [  T, T, F, null, null ],
+  /* row 7 */ [  T, T, T, null, null ],
+];

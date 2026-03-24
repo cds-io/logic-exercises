@@ -2,31 +2,34 @@
  * The original uses XOR (via !==) to retry on exactly one error type.
  * Someone proposed simplifying to OR.
  *
- * Predicates:  T = isTimeout,  E = isServerError,  R = hasRetries
+ * Predicates:  A = isTimeout,  B = isServerError,  C = hasRetries
  *
- * Build the truth table for each function. For each one, list the rows
- * (by number) where the function returns true.
- *
- *   row 0: T=false  E=false  R=false
- *   row 1: T=false  E=false  R=true
- *   row 2: T=false  E=true   R=false
- *   row 3: T=false  E=true   R=true
- *   row 4: T=true   E=false  R=false
- *   row 5: T=true   E=false  R=true
- *   row 6: T=true   E=true   R=false
- *   row 7: T=true   E=true   R=true
+ * Original:    (A !== B) && C     (XOR)
+ * Refactored:  (A || B) && C
  */
 
-export const predicates = ["T", "E", "R"];
+const T = true, F = false;
 
-export function original({ T, E, R }) {
-  return (T !== E) && R;
+export const predicates = ["A", "B", "C"];
+
+export function original({ A, B, C }) {
+  return (A !== B) && C;
 }
 
-export function refactored({ T, E, R }) {
-  return (T || E) && R;
+export function refactored({ A, B, C }) {
+  return (A || B) && C;
 }
 
-// YOUR WORK: which rows return true?
-export const originalTrueRows = [];
-export const refactoredTrueRows = [];
+// YOUR WORK: fill in the last two columns (orig, ref) with T or F.
+//
+//                A  B  C  orig  ref
+export const myTable = [
+  /* row 0 */ [  F, F, F, null, null ],
+  /* row 1 */ [  F, F, T, null, null ],
+  /* row 2 */ [  F, T, F, null, null ],
+  /* row 3 */ [  F, T, T, null, null ],
+  /* row 4 */ [  T, F, F, null, null ],
+  /* row 5 */ [  T, F, T, null, null ],
+  /* row 6 */ [  T, T, F, null, null ],
+  /* row 7 */ [  T, T, T, null, null ],
+];
